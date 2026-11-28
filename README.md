@@ -7,7 +7,7 @@ Plain HTML and CSS. No JavaScript, no build step, nothing loaded from other webs
 - `index.html`: Home page.
 - `flok/index.html`: the Flok page.
 - `flok/privacy/index.html`: Flok's privacy policy (copied word for word; do not rewrite it).
-- `projects/index.html`: Projects page (has placeholders in dashed boxes).
+- Projects page: hidden until a second project (draft kept in `_source/hidden/`, not published).
 - `about/index.html`: About page (has a placeholder and a drawing where a photo can go).
 - `404.html`: the "page not found" page. It uses links starting with `/` because it is shown at any address.
 - `css/site.css`: the whole look. Colours, font and spacing are variables at the top.
