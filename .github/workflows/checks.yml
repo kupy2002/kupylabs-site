@@ -1,0 +1,39 @@
+# Runs on every change. A red result means: don't merge until it's fixed.
+name: Site checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # 1. HTML validator (the W3C "Nu" checker, run on GitHub's machine; nothing is uploaded elsewhere)
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate HTML and CSS
+        run: |
+          pip install --quiet html5validator
+          html5validator --root . --also-check-css
+
+      # 2. Link checker: every link between the site's own pages and files must exist
+      - name: Check links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --offline --root-dir ${{ github.workspace }} --no-progress './**/*.html'
+          fail: true
+
+      # 3. No outside requests: nothing may be loaded from another website (fonts, scripts, images, styles).
+      #    Plain links people click (Google Play, email) are allowed.
+      - name: Search for outside requests
+        run: |
+          if grep -rnE '(src|srcset|data|poster)\s*=\s*"https?://|url\(\s*["'\'']?https?://|@import\s+["'\'']?https?://|<link[^>]+href="https?://' \
+               --include='*.html' --include='*.css' --include='*.svg' . ; then
+            echo "Found something loaded from another website (listed above)."; exit 1
+          fi
+          echo "No outside requests."
