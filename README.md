@@ -14,6 +14,7 @@ Plain HTML and CSS. No JavaScript, no build step, nothing loaded from other webs
 - `fonts/`: the Libre Franklin font files and its licence.
 - `img/`: Flok's icon, screenshots and feature graphic.
 - `favicon.svg`: the small icon in the browser tab.
+- `brand/`: the Kupy Labs logo pack (24 Nov 2026), each as PNG and SVG: `kupy-labs-github-avatar` (the GitHub and Gmail profile picture), `kupy-labs-logo` and `kupy-labs-logo-light` (for dark and light backgrounds), `kupy-labs-mark-black` and `kupy-labs-mark-white` (the K alone). Kept here as the backed-up copy; no page uses them yet, and they can be opened at kupylabs.com/brand/.
 - `robots.txt`, `sitemap.xml`: for search engines.
 - `content.md`: the approved page texts. `_source/`: the original design mockups and policy (not part of the site).
 
