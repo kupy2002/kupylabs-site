@@ -31,5 +31,4 @@ Open `css/site.css`. The variables at the top (`:root`) hold the colours, the fo
 ## To do before launch
 
 - Replace the `[bracketed]` placeholders on Home, Projects and About.
-- When Flok is public, remove the comment markers around the Google Play button in `flok/index.html`.
 - Before Flok 1.1.0, update the privacy policy if the "new photos to sort" reminder ships.
